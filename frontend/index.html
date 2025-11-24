@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmácias - São Vicente</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+  
+
+  body { background-color: #ffffff; }
+   
+    .sidebar {
+      background-color:#3aa1c0;
+      color: white;
+      height: 1700px;
+      width: 200px;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 20px;
+      padding: 30px;
+      background: linear-gradient(to right, black, #3aa1c0);
+      
+    }
+    .sidebar a {
+      display: block;
+      margin-bottom: 15px;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .card a { text-decoration: none; }
+    .top-bar {
+    background-color: #3aa1c0;
+    color: white;
+    padding: 10px 20px;
+    text-align: right;
+    font-weight: bold;
+    font-size: 1.2rem;
+    position: relative; /* necessário para posicionar o ::before */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); /* sombra apenas na parte inferior */
+    }
+
+  .top-bar::before {
+    content: ""; /* necessário para pseudo-elemento funcionar */
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 160px;
+    background: linear-gradient(to right, black, #3aa1c0);
+    
+  }
+    .tp-bar{
+      background:transparent;
+      text-align: center;
+      color: rgb(255, 255, 255);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 30px;
+    }
+   
+  </style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="tp-bar">Search Pharmacy</div>
+</div>
+<div class="container-fluid ">
+  <div class="row">
+   
+    <!-- Sidebar -->
+    
+    <div class="col-md-2 sidebar">
+      
+      <h3>Search Pharmacy</h3>
+      <p></p>
+      <a data-bs-toggle="modal" data-bs-target="#sobreModal">Sobre</a>
+      <a href="produtos.html">Produtos</a>
+    </div>
+    
+
+    <!-- Conteúdo principal -->
+    <div class="col-md-10 p-4">
+      <!-- Busca -->
+      <div class="d-flex justify-content-start align-items-center mb-4">
+        <input id="searchInput" class="form-control w-50" type="search" placeholder="Buscar farmácia...">
+       
+      </div>
+
+      <!-- Google Maps Embed -->
+      <div class="mb-4" style="width: 100%; height: 400px;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1822.7427202598367!2d-46.476072005864786!3d-23.978629227656224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce195de9eb6625%3A0x8ea8840402ee36f9!2sFarma%20Conde!5e0!3m2!1spt-BR!2sbr!4v1757613778279!5m2!1spt-BR!2sbr" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- Lista de farmácias -->
+      <h4 class="mb-3">Farmácias em São Vicente </h4>
+      <div class="row g-3" id="pharmacyList">
+
+        <!-- Farmácia 1 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia São Vicente</h5>
+            <p class="mb-1">Av. Lacerda Franco, 123 - Japuí</p>
+            <p>Farmácia com variedade de medicamentos e produtos de higiene.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+S%C3%A3o+Vicente/@-23.9725,-46.4145,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 2 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia Continental</h5>
+            <p class="mb-1">R. João Pessoa, 456 - Catiapoã</p>
+            <p>Atendimento rápido e produtos populares.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+Continental/@-23.9761,-46.4178,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 3 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia Popular São Vicente</h5>
+            <p class="mb-1">Av. Capitão Mario Toledo, 789 - Parque Bitaru</p>
+            <p>Farmácia Popular com medicamentos a preços acessíveis.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+Popular+S%C3%A3o+Vicente/@-23.9690,-46.4100,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 4 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia Central Continental</h5>
+            <p class="mb-1">R. Almirante Tamandaré, 321 - Vila Margarida</p>
+            <p>Grande variedade de medicamentos e produtos de saúde.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+Central+Continental/@-23.9655,-46.4152,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 5 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia União</h5>
+            <p class="mb-1">R. República do Líbano, 112 - Parque Bitaru</p>
+            <p>Medicamentos diversos e conveniência em produtos de saúde.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+Uni%C3%A3o/@-23.9692,-46.4080,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 6 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia Nova Continental</h5>
+            <p class="mb-1">Av. Capitão Mario Toledo, 500 - Parque Bitaru</p>
+            <p>Atendimento rápido e medicamentos populares.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+Nova+Continental/@-23.9700,-46.4120,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 7 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia Conde</h5>
+            <p class="mb-1">R. São José, 200 - Vila Margarida</p>
+            <p>Variedade de medicamentos e conveniência.</p>
+            <a href="https://www.google.com/maps/place/Farma+Conde/@-23.9786,-46.4760,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 8 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia Popular Continental</h5>
+            <p class="mb-1">Av. Capitão Mario Toledo, 222 - Parque Bitaru</p>
+            <p>Medicamentos populares com preço acessível.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+Popular+Continental/@-23.9710,-46.4140,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 9 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia Catiapoã</h5>
+            <p class="mb-1">R. Bahia, 33 - Catiapoã</p>
+            <p>Atendimento rápido e variedade de produtos de saúde.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+Catiapo%C3%A3/@-23.9765,-46.4185,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+        <!-- Farmácia 10 -->
+        <div class="col-md-6 pharmacy-card">
+          <div class="card p-3">
+            <h5>Farmácia Vila Margarida</h5>
+            <p class="mb-1">R. João Ramalho, 150 - Vila Margarida</p>
+            <p>Farmácia local com medicamentos e produtos de higiene.</p>
+            <a href="https://www.google.com/maps/place/Farm%C3%A1cia+Vila+Margarida/@-23.9650,-46.4170,17z" target="_blank" class="btn btn-primary">Ir para a farmácia</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modais -->
+<div class="modal fade" id="sobreModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Sobre</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h3>Sobre Nós </h3>
+        <br>
+        <p>
+          Imagine um mundo onde a saúde esteja ao alcance de todos, independentemente da condição financeira ou localização geográfica. É com esse objetivo em mente que o Projeto Search Pharmacy foi criado. Nossa missão é conectar pessoas a farmácias que oferecem medicamentos acessíveis e doações para a comunidade, facilitando o acesso à saúde e apoiando iniciativas locais.
+          <br>
+          <p></p>
+          Nossos Objetivos:
+          <br>
+          <p></p>
+          Facilitar o acesso à saúde: Queremos garantir que todos tenham acesso a medicamentos e produtos de saúde de qualidade, independentemente da condição financeira.
+          Apoiar iniciativas locais: Estamos comprometidos em apoiar farmácias locais e iniciativas comunitárias que trabalham para melhorar a saúde e o bem-estar da população.
+          Construir uma comunidade solidária: Buscamos criar uma rede de apoio e solidariedade entre as pessoas, farmácias e organizações que se preocupam com a saúde e o bem-estar da comunidade.
+          <br>
+          <p></p>
+          Junte-se a nós!
+          <br>
+          <p></p>
+          Se você é uma farmácia interessada em se juntar à nossa rede de parceiros ou uma pessoa que deseja saber mais sobre como pode contribuir para o Projeto Search. Pharmacy, entre em contato conosco. Juntos, podemos fazer a diferença e criar um impacto positivo na vida das pessoas.
+          <br>
+          <p></p>
+          Contato:
+          <br>
+          <p></p>
+          E-mail: 
+          <br>
+          Telefone: 
+          <p></p>
+          Vamos trabalhar juntos para construir uma comunidade mais saudável e solidária!</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Busca funcional
+  const searchInput = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".pharmacy-card");
+
+  searchInput.addEventListener("input", function() {
+    const term = this.value.toLowerCase();
+    cards.forEach(card => {
+      const name = card.querySelector("h5").textContent.toLowerCase();
+      const address = card.querySelector("p").textContent.toLowerCase();
+      if (name.includes(term) || address.includes(term)) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+</script>
+</body>
+</html>
+

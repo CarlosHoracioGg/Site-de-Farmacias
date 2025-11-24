@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Search Pharmacy</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+body { background-color:  #ffffff;}
+
+.sidebar {
+  background-color:#3aa1c0;
+  color: white;
+  height: 4100px;
+  width: 200px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 20px;
+  padding: 20px;
+  background: linear-gradient(to right, black, #3aa1c0);
+}
+.sidebar a {
+  display: block;
+  margin-bottom: 15px;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+.card a { text-decoration: none; }
+
+.top-bar {
+  background-color: #3aa1c0;
+  color: white;
+  padding: 10px 20px;
+  text-align: right;
+  font-weight: bold;
+  font-size: 1.2rem;
+  position: relative;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  height: 100px;
+}
+.top-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 160px;
+  background: linear-gradient(to right, black, #3aa1c0);
+}
+.tp-bar {
+  padding: 15px;
+  background:transparent;
+  text-align: center;
+  color: rgb(255, 255, 255);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 30px;
+}
+
+.category-title {
+  color: #3aa1c0;
+  font-size: 26px;
+  margin-top: 25px;
+  border-bottom: 2px solid #3aa1c0;
+  width: fit-content;
+}
+
+.product-item {
+  padding: 10px;
+  border: 1px solid #ddd;
+  background: #f5f5f5;
+  margin: 5px 0;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.product-item:hover {
+  background: #e6f7ff;
+}
+#conteudo{
+  max-width: 1300px;  /* largura máxima do conteúdo */
+         /* ocupa 90% do container, mas não ultrapassa max-width */
+  margin-left: 370px;     /* centraliza horizontalmente */
+  padding: 20px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="top-bar">
+  <div class="tp-bar">Search Pharmacy</div>
+</div>
+
+<div class="container-fluid">
+  <div class="row" id="conteudo">
+
+    
+    <!-- MAIN CONTENT -->
+    <div class="col-md-10 p-4">
+
+      <!-- Exemplo de Categorias e Produtos -->
+      <h2 class="category-title">Primeiros Socorros</h2>
+
+      <div class="product-item" onclick="openProduct('Bandagens','Faixas usadas para proteger ferimentos.','Quando houver cortes, machucados ou curativos.','R$ 10,00 a R$ 20,00')">
+        Bandagens
+      </div>
+
+      <div class="product-item" onclick="openProduct('Gaze','Material absorvente usado em curativos.','Para cobrir ferimentos abertos.','R$ 8,00 a R$ 15,00')">
+        Gaze
+      </div>
+
+      <div class="product-item" onclick="openProduct('Antissépticos','Líquidos usados para desinfetar.','Quando for limpar feridas ou cortes.','R$ 12,00 a R$ 25,00')">
+        Antissépticos
+      </div>
+
+      <h2 class="category-title">Higiene Infantil</h2>
+
+      <div class="product-item" onclick="openProduct('Fraldas','Absorvem líquidos mantendo a pele seca.','Para uso diário em bebês.','R$ 30,00 a R$ 70,00')">
+        Fraldas
+      </div>
+
+      <div class="product-item" onclick="openProduct('Shampoo Infantil','Shampoo suave para bebês.','Usar durante o banho.','R$ 10,00 a R$ 25,00')">
+        Shampoo Infantil
+      </div>
+
+      <div class="product-item" onclick="openProduct('Sabonete Infantil','Sabonete suave sem irritação.','Banho diário infantil.','R$ 5,00 a R$ 15,00')">
+        Sabonete Infantil
+      </div>
+
+      <!-- CATEGORIA: Medicamentos -->
+<h2 class="category-title">Medicamentos</h2>
+
+<div class="product-item" onclick="openProduct('Antibióticos','Combatem infecções bacterianas.','Quando indicado por um médico.','R$ 20,00 a R$ 80,00')">Antibióticos</div>
+
+<div class="product-item" onclick="openProduct('Anti-inflamatórios','Reduzem inflamações e dores.','Em casos de dores, inflamação muscular ou febre.','R$ 10,00 a R$ 40,00')">Anti-inflamatórios</div>
+
+<div class="product-item" onclick="openProduct('Analgésicos','Aliviam dores leves a moderadas.','Dor de cabeça, corpo ou febre.','R$ 5,00 a R$ 25,00')">Analgésicos</div>
+
+<div class="product-item" onclick="openProduct('Antiácidos','Reduzem acidez estomacal.','Azia, refluxo e má digestão.','R$ 10,00 a R$ 30,00')">Antiácidos</div>
+
+<div class="product-item" onclick="openProduct('Antialérgicos','Tratam reações alérgicas.','Coceira, nariz entupido, alergias de pele.','R$ 8,00 a R$ 35,00')">Antialérgicos</div>
+
+<div class="product-item" onclick="openProduct('Medicamentos para pressão arterial','Controlam hipertensão.','Tratamento contínuo de pressão alta.','R$ 15,00 a R$ 60,00')">Medicamentos para pressão arterial</div>
+
+<div class="product-item" onclick="openProduct('Medicamentos para diabetes','Controlam glicemia.','Tratamento de diabetes tipo 1 ou 2.','R$ 20,00 a R$ 120,00')">Medicamentos para diabetes</div>
+
+
+<!-- CATEGORIA: Cuidado Pessoal -->
+<h2 class="category-title">Produtos de Cuidado Pessoal</h2>
+
+<div class="product-item" onclick="openProduct('Sabonetes','Produtos para higiene corporal.','Banho diário.','R$ 3,00 a R$ 15,00')">Sabonetes</div>
+
+<div class="product-item" onclick="openProduct('Xampus','Lavam os cabelos e couro cabeludo.','Uso diário ou conforme necessidade.','R$ 8,00 a R$ 30,00')">Xampus</div>
+
+<div class="product-item" onclick="openProduct('Condicionadores','Hidratam e desembaraçam os cabelos.','Após lavar com shampoo.','R$ 8,00 a R$ 25,00')">Condicionadores</div>
+
+<div class="product-item" onclick="openProduct('Desodorantes','Controlam odores corporais.','Uso diário.','R$ 7,00 a R$ 20,00')">Desodorantes</div>
+
+
+<!-- CUIDADO COM A PELE -->
+<h2 class="category-title">Produtos de Cuidado com a Pele</h2>
+
+<div class="product-item" onclick="openProduct('Cremes Hidratantes','Hidratam a pele.','Pele seca ou ressecada.','R$ 10,00 a R$ 40,00')">Cremes Hidratantes</div>
+
+<div class="product-item" onclick="openProduct('Loções','Hidratam e nutrem a pele.','Uso diário.','R$ 10,00 a R$ 35,00')">Loções</div>
+
+<div class="product-item" onclick="openProduct('Protetores Solares','Protegem contra raios UV.','Antes de se expor ao sol.','R$ 20,00 a R$ 80,00')">Protetores Solares</div>
+
+<div class="product-item" onclick="openProduct('Produtos Anti-acne','Tratam espinhas e cravos.','Pele acneica leve ou moderada.','R$ 15,00 a R$ 50,00')">Produtos Anti-acne</div>
+
+
+<!-- CUIDADO COM OS CABELOS -->
+<h2 class="category-title">Produtos de Cuidado com os Cabelos</h2>
+
+<div class="product-item" onclick="openProduct('Máscaras de cabelo','Tratamento intensivo dos fios.','Cabelos danificados ou secos.','R$ 15,00 a R$ 50,00')">Máscaras de cabelo</div>
+
+<div class="product-item" onclick="openProduct('Produtos para queda de cabelo','Fortalecem os fios e reduzem queda.','Queda capilar leve.','R$ 20,00 a R$ 80,00')">Produtos para queda de cabelo</div>
+
+<div class="product-item" onclick="openProduct('Corantes de cabelo','Tintas para mudar a cor dos fios.','Uso estético.','R$ 15,00 a R$ 40,00')">Corantes de cabelo</div>
+
+
+<!-- SUPLEMENTOS ALIMENTARES -->
+<h2 class="category-title">Suplementos Alimentares</h2>
+
+<div class="product-item" onclick="openProduct('Vitaminas','Auxiliam na saúde geral.','Reposição de nutrientes.','R$ 10,00 a R$ 40,00')">Vitaminas</div>
+
+<div class="product-item" onclick="openProduct('Vitamina C','Melhora imunidade.','Prevenção de gripes e resfriados.','R$ 8,00 a R$ 25,00')">Vitamina C</div>
+
+<div class="product-item" onclick="openProduct('Vitamina D','Saúde óssea e imunológica.','Falta de exposição ao sol.','R$ 15,00 a R$ 50,00')">Vitamina D</div>
+
+<div class="product-item" onclick="openProduct('Complexo B','Energia e metabolismo.','Cansaço e fraqueza.','R$ 10,00 a R$ 35,00')">Complexo B</div>
+
+<div class="product-item" onclick="openProduct('Cálcio','Fortalece ossos e dentes.','Deficiência de cálcio.','R$ 15,00 a R$ 40,00')">Cálcio</div>
+
+<div class="product-item" onclick="openProduct('Ferro','Previne anemia.','Carência de ferro.','R$ 10,00 a R$ 30,00')">Ferro</div>
+
+<div class="product-item" onclick="openProduct('Magnésio','Regula músculos e sistema nervoso.','Câimbras e estresse.','R$ 20,00 a R$ 60,00')">Magnésio</div>
+
+<div class="product-item" onclick="openProduct('Proteínas','Auxiliam no ganho de massa muscular.','Pós-treino ou dieta hiperproteica.','R$ 40,00 a R$ 150,00')">Proteínas</div>
+
+<div class="product-item" onclick="openProduct('Creatina','Melhora desempenho físico.','Atividades de força.','R$ 40,00 a R$ 120,00')">Creatina</div>
+
+<div class="product-item" onclick="openProduct('Ômega-3','Saúde cardiovascular e cerebral.','Reposição nutricional.','R$ 20,00 a R$ 80,00')">Ômega-3</div>
+
+
+<!-- SAÚDE BUCAL -->
+<h2 class="category-title">Saúde Bucal</h2>
+
+<div class="product-item" onclick="openProduct('Escovas de dentes','Higiene bucal diária.','Escovar dentes 3x ao dia.','R$ 5,00 a R$ 20,00')">Escovas de dentes</div>
+
+<div class="product-item" onclick="openProduct('Pastas de dentes','Limpeza e proteção dos dentes.','Uso diário.','R$ 5,00 a R$ 20,00')">Pastas de dentes</div>
+
+<div class="product-item" onclick="openProduct('Fios dentais','Remoção de restos entre os dentes.','1x ao dia.','R$ 5,00 a R$ 15,00')">Fios dentais</div>
+
+<div class="product-item" onclick="openProduct('Enxaguantes bucais','Refrescam e combatem bactérias.','Após escovação.','R$ 10,00 a R$ 25,00')">Enxaguantes bucais</div>
+
+<div class="product-item" onclick="openProduct('Produtos para próteses dentárias','Limpam e cuidam de próteses.','Uso diário.','R$ 10,00 a R$ 30,00')">Produtos para próteses dentárias</div>
+
+
+<!-- HIGIENE INFANTIL -->
+<h2 class="category-title">Higiene Infantil</h2>
+
+<div class="product-item" onclick="openProduct('Sabonetes Infantis','Higiene suave.','Banho diário.','R$ 5,00 a R$ 15,00')">Sabonetes Infantis</div>
+
+<div class="product-item" onclick="openProduct('Xampus Infantis','Sem ardência nos olhos.','Banho infantil.','R$ 8,00 a R$ 20,00')">Xampus Infantis</div>
+
+<div class="product-item" onclick="openProduct('Fraldas','Mantêm o bebê seco.','Uso diário.','R$ 30,00 a R$ 70,00')">Fraldas</div>
+
+<div class="product-item" onclick="openProduct('Loções Infantis','Hidratam sem irritar.','Pós-banho.','R$ 10,00 a R$ 25,00')">Loções Infantis</div>
+
+<div class="product-item" onclick="openProduct('Leite em pó','Nutrição infantil.','Substituto ou complemento alimentar.','R$ 20,00 a R$ 60,00')">Leite em pó</div>
+
+<div class="product-item" onclick="openProduct('Mamadeiras','Alimentação do bebê.','Para líquidos e leite.','R$ 10,00 a R$ 40,00')">Mamadeiras</div>
+
+<div class="product-item" onclick="openProduct('Chupetas','Acalmam o bebê.','Uso ocasional.','R$ 5,00 a R$ 20,00')">Chupetas</div>
+
+
+<!-- PRIMEIROS SOCORROS -->
+<h2 class="category-title">Primeiros Socorros</h2>
+
+<div class="product-item" onclick="openProduct('Bandagens','Faixas de proteção.','Ferimentos leves.','R$ 10,00 a R$ 20,00')">Bandagens</div>
+
+<div class="product-item" onclick="openProduct('Gaze','Cobertura de feridas.','Ferimentos abertos.','R$ 8,00 a R$ 15,00')">Gaze</div>
+
+<div class="product-item" onclick="openProduct('Antissépticos','Desinfecção.','Limpar cortes.','R$ 12,00 a R$ 25,00')">Antissépticos</div>
+
+<div class="product-item" onclick="openProduct('Pomadas para queimaduras','Tratam queimaduras leves.','Após queimaduras leves.','R$ 10,00 a R$ 30,00')">Pomadas para queimaduras</div>
+
+<div class="product-item" onclick="openProduct('Medicamentos para dor de cabeça','Aliviam dores.','Cefaleias leves.','R$ 5,00 a R$ 20,00')">Medicamentos para dor de cabeça</div>
+
+<div class="product-item" onclick="openProduct('Medicamentos para enjoo','Controlam náuseas.','Viagens ou mal-estar.','R$ 10,00 a R$ 30,00')">Medicamentos para enjoo</div>
+
+
+<!-- SAÚDE FEMININA -->
+<h2 class="category-title">Saúde Feminina</h2>
+
+<div class="product-item" onclick="openProduct('Absorventes','Higiene menstrual.','Uso durante o ciclo.','R$ 5,00 a R$ 20,00')">Absorventes</div>
+
+<div class="product-item" onclick="openProduct('Protetores diários','Uso diário para frescor.','Entre menstruações.','R$ 5,00 a R$ 18,00')">Protetores diários</div>
+
+<div class="product-item" onclick="openProduct('Produtos de higiene íntima','Limpeza suave.','Uso diário.','R$ 10,00 a R$ 30,00')">Produtos de higiene íntima</div>
+
+<div class="product-item" onclick="openProduct('Testes de gravidez','Detectam gravidez.','Atraso menstrual.','R$ 8,00 a R$ 25,00')">Testes de gravidez</div>
+
+
+<!-- SAÚDE MASCULINA -->
+<h2 class="category-title">Saúde Masculina</h2>
+
+<div class="product-item" onclick="openProduct('Produtos para disfunção erétil','Melhoram desempenho sexual.','Quando houver dificuldade de ereção.','R$ 20,00 a R$ 80,00')">Produtos para disfunção erétil</div>
+
+<div class="product-item" onclick="openProduct('Suplementos para saúde masculina','Melhoram energia e vitalidade.','Uso diário.','R$ 20,00 a R$ 80,00')">Suplementos para saúde masculina</div>
+
+<div class="product-item" onclick="openProduct('Produtos de higiene masculina','Higiene corporal masculina.','Uso diário.','R$ 10,00 a R$ 30,00')">Produtos de higiene masculina</div>
+
+
+<!-- EQUIPAMENTOS MÉDICOS -->
+<h2 class="category-title">Equipamentos Médicos</h2>
+
+<div class="product-item" onclick="openProduct('Termômetros','Mede temperatura corporal.','Suspeita de febre.','R$ 15,00 a R$ 60,00')">Termômetros</div>
+
+<div class="product-item" onclick="openProduct('Aparelhos de pressão arterial','Mede pressão sanguínea.','Monitoramento de hipertensão.','R$ 60,00 a R$ 150,00')">Pressão arterial</div>
+
+<div class="product-item" onclick="openProduct('Glicômetros','Mede glicose no sangue.','Controle de diabetes.','R$ 70,00 a R$ 200,00')">Glicômetros</div>
+
+<div class="product-item" onclick="openProduct('Nebulizadores','Transformam medicamentos em vapor.','Pessoas com problemas respiratórios.','R$ 80,00 a R$ 200,00')">Nebulizadores</div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRODUTO -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Descrição:</strong> <span id="modalDesc"></span></p>
+        <p><strong>Quando Usar:</strong> <span id="modalWhen"></span></p>
+        <p><strong>Preço Médio:</strong> <span id="modalPrice"></span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS LATERAIS -->
+<div class="modal fade" id="produtosModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5>Todos os Produtos</h5></div>
+      <div class="modal-body">Lista completa em desenvolvimento...</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="sobreModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5>Sobre Nós</h5></div>
+      <div class="modal-body">Farmácia online para consultas rápidas.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function openProduct(title, desc, whenUse, price) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalDesc").textContent = desc;
+  document.getElementById("modalWhen").textContent = whenUse;
+  document.getElementById("modalPrice").textContent = price;
+
+  let modal = new bootstrap.Modal(document.getElementById('productModal'));
+  modal.show();
+}
+</script>
+
+</body>
+</html>
